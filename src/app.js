@@ -1,3 +1,4 @@
+import { installAudit } from './audit-ui.js';
 import { createClient } from 'genlayer-js';
 import { studionet } from 'genlayer-js/chains';
 import { addressPattern, explorer, fields, receiptState, recordPattern, sources, txHashPattern } from './network.js';
@@ -183,6 +184,7 @@ async function initialize() {
     const response = await fetch('/deployment.json', { cache: 'no-cache' });
     if (!response.ok) throw new Error('Missing deployment configuration');
     deployment = await response.json();
+    installAudit(client, deployment);
     if (deployment.chainId !== studionet.id || !addressPattern.test(deployment.address)) {
       byId('network').textContent = 'No default contract configured. Enter a StudioNet deployment address to read it.';
       return;
@@ -225,3 +227,4 @@ async function initialize() {
 }
 
 initialize();
+
