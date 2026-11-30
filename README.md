@@ -45,3 +45,14 @@ Publish policy JSON and evidence as small UTF-8 documents under trusted HTTPS di
 The sponsor chooses the source directories. In production, use issuer-controlled endpoints with no untrusted redirects or write access, and use receipt IDs unique within the seller. Each receipt binds its minimal purchase facts to the buyer's public StudioNet address. A hash proves the reviewed bytes match the commitment. Issuer provenance still depends on control of the approved endpoint. The sample fixtures represent a fictional issuer and are intentionally public. Keep personal receipt details, customer names, addresses, payment data and original receipts off-chain.
 
 The contract determines eligibility and amount. Disbursement, settlement, returns, real seller onboarding and cryptographic issuer credentials are outside this version. A production integration can use a seller-controlled endpoint for redacted receipt issuance and consume finalized decisions in the sponsor's payout system.
+
+
+## v1 claim audit dashboard
+
+The **Claim audit report** section reads up to 20 unique claim IDs from the existing contract's finalized state. It shows each decision and recomputes the claim ID, policy ID and (for reviewed claims) decision SHA-256 using the deployed contract's canonical serialization. A missing record, failed RPC request or invalid review state is reported per claim without discarding other results. Shared policies are read once per report.
+
+Use **Load demo claims**, then **Audit claims**, or paste your own claim IDs. **Download JSON report** exports timestamps, network and contract address, raw claims and policies, per-check results and a summary. Editing the inputs invalidates the previous report.
+
+A MATCH means the stored commitments match their stored inputs. It is not independent proof of eligibility, issuer provenance, original source bytes or payout. SUBMITTED records have no decision hash to check. Finalized reads can span blocks; this is not an atomic historical snapshot. Reports include public buyer addresses and evidence URLs from chain records.
+
+The existing address and deployed Python source are preserved. No redeployment is required. See [v1 change and validation evidence](docs/MILESTONE_V1.md).

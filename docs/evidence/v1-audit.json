@@ -1,0 +1,131 @@
+{
+  "schema": "rebateproof-audit/v1",
+  "chainId": 61999,
+  "contract": "0x6FaD6B937A12baA48F1888433cfC9867D2cC85D5",
+  "stateVariant": "latest-final",
+  "startedAt": "2026-11-30T03:19:22.555Z",
+  "completedAt": "2026-11-30T03:19:23.405Z",
+  "scope": "Stored ID and decision commitments only. Reads may span blocks. Does not verify source bytes, issuer provenance, payout or eligibility independently.",
+  "summary": {
+    "total": 2,
+    "matched": 2,
+    "mismatched": 0,
+    "errors": 0
+  },
+  "entries": [
+    {
+      "id": "6edb6cef4aba72cd3bdf3d682354af7d1a48b3656cefb049e87f330ad99e88bb",
+      "status": "ELIGIBLE",
+      "integrity": "MATCH",
+      "checks": {
+        "claim_id": true,
+        "policy_id": true,
+        "decision_sha256": true
+      },
+      "claim": {
+        "attempts": 1,
+        "buyer": "0xffe74e2f480173092216096275cda04afd4eacbe",
+        "decision": {
+          "clauses": {
+            "1.model": true,
+            "2.purchase_window": true,
+            "3.approved_seller": true,
+            "4.listing_match": true
+          },
+          "currency": "USD",
+          "listing_model": "AER-2400-PRO",
+          "model": "AER-2400-PRO",
+          "purchase_date": "2026-11-10",
+          "rebate_minor": 15000,
+          "receipt_id": "DEMO-001",
+          "seller": "NORTHLINE",
+          "status": "ELIGIBLE"
+        },
+        "decision_sha256": "16d97629e011c2e93658032626b4b789ee84ed8bdda4a7af7e98b8ad19ef240c",
+        "id": "6edb6cef4aba72cd3bdf3d682354af7d1a48b3656cefb049e87f330ad99e88bb",
+        "listing_sha256": "e8c424a13a864cb2ffed3184cc5da5cf7fa7070ce8fb72e20690216107443114",
+        "listing_url": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/listings/pro.json",
+        "policy_id": "861c68c5f8401586bed9aec4e0dd4d9f30fe554313a0b5f66dacf5b5aeaa78ef",
+        "receipt_sha256": "cd4528d291267f9b51b26a0a8d0eb5e7a14a2662e5c62c7194c008d4f9f18f86",
+        "receipt_url": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/receipts/pro.json",
+        "seller": "NORTHLINE"
+      },
+      "policy": {
+        "id": "861c68c5f8401586bed9aec4e0dd4d9f30fe554313a0b5f66dacf5b5aeaa78ef",
+        "rules": {
+          "currency": "USD",
+          "end": "2026-11-30",
+          "listing_prefix": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/listings/",
+          "models": {
+            "AER-2400-PRO": 15000
+          },
+          "sellers": {
+            "NORTHLINE": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/receipts/"
+          },
+          "start": "2026-10-01",
+          "title": "Northline heat pump rebate"
+        },
+        "sha256": "399e145fd8038c559de0f2f081685d84b1e84385a82fcc5801912a07d203ddd3",
+        "sponsor": "0xffe74e2f480173092216096275cda04afd4eacbe",
+        "url": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/policy.json"
+      }
+    },
+    {
+      "id": "f7aa8d18d5b84e19e688e18bca8c50903064cdf4b358ae2003b053093c07b0d3",
+      "status": "INELIGIBLE",
+      "integrity": "MATCH",
+      "checks": {
+        "claim_id": true,
+        "policy_id": true,
+        "decision_sha256": true
+      },
+      "claim": {
+        "attempts": 1,
+        "buyer": "0xffe74e2f480173092216096275cda04afd4eacbe",
+        "decision": {
+          "clauses": {
+            "1.model": false,
+            "2.purchase_window": true,
+            "3.approved_seller": true,
+            "4.listing_match": true
+          },
+          "currency": "USD",
+          "listing_model": "AER-2400",
+          "model": "AER-2400",
+          "purchase_date": "2026-11-10",
+          "rebate_minor": 0,
+          "receipt_id": "DEMO-002",
+          "seller": "NORTHLINE",
+          "status": "INELIGIBLE"
+        },
+        "decision_sha256": "9ca53ca0e0c42f82ab8df8f40b79fa6ac76c79c3e72ccf5a72cd8f25322ea717",
+        "id": "f7aa8d18d5b84e19e688e18bca8c50903064cdf4b358ae2003b053093c07b0d3",
+        "listing_sha256": "ea5613b607f4200244f44c96007acd9529c8e0f99e4b4a9718c94bdd5bf9f96e",
+        "listing_url": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/listings/base.json",
+        "policy_id": "861c68c5f8401586bed9aec4e0dd4d9f30fe554313a0b5f66dacf5b5aeaa78ef",
+        "receipt_sha256": "058cf1870e08dbd98ae26d45cc0e814413aee297a26e7e8fbd455c8688ae0e5b",
+        "receipt_url": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/receipts/base.json",
+        "seller": "NORTHLINE"
+      },
+      "policy": {
+        "id": "861c68c5f8401586bed9aec4e0dd4d9f30fe554313a0b5f66dacf5b5aeaa78ef",
+        "rules": {
+          "currency": "USD",
+          "end": "2026-11-30",
+          "listing_prefix": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/listings/",
+          "models": {
+            "AER-2400-PRO": 15000
+          },
+          "sellers": {
+            "NORTHLINE": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/receipts/"
+          },
+          "start": "2026-10-01",
+          "title": "Northline heat pump rebate"
+        },
+        "sha256": "399e145fd8038c559de0f2f081685d84b1e84385a82fcc5801912a07d203ddd3",
+        "sponsor": "0xffe74e2f480173092216096275cda04afd4eacbe",
+        "url": "https://raw.githubusercontent.com/amzar1st/RebateProof-Verify-purchases-against-published-rebate-terms/main/public/fixtures/policy.json"
+      }
+    }
+  ]
+}

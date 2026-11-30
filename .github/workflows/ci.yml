@@ -1,0 +1,27 @@
+name: RebateProof checks
+on:
+  push:
+  pull_request:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: npm test
+      - run: npm run build
+      - name: Verify preserved deployment
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib
+          d = json.loads(pathlib.Path('public/deployment.json').read_text())
+          assert d['address'] == '0x6FaD6B937A12baA48F1888433cfC9867D2cC85D5'
+          assert hashlib.sha256(pathlib.Path('contracts/rebate_proof.py').read_bytes()).hexdigest() == d['sourceSha256']
+          PY
